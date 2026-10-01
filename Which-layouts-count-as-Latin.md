@@ -38,10 +38,4 @@ Considered and measured: compiling `us,ru` takes about 1.3 ms and leaves about 1
 
 ## When xkeyboard-config changes
 
-```
-cc -O2 -o /tmp/xkb-latin tools/xkb-latin.c $(pkg-config --cflags --libs xkbcommon)
-/tmp/xkb-latin > tests/xkb-latin.tsv
-make test
-```
-
-If the test "layouts are Latin as measured" fails, it names each layout that disagrees; update the tables in `isLatin()`.
+Rerun the measurement as the header of `tools/xkb-latin.c` says; if the test "layouts are Latin as measured" then fails, it names each layout that disagrees, and the tables in `isLatin()` need updating.
