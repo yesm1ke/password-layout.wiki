@@ -18,6 +18,12 @@ repository.
 | Binary / addon | 150 KB / 96 KB | 100 KB / – |
 | Addon in fcitx5's memory (PSS) | 96 KB of fcitx5's 19 MB | not measured |
 
+While terminals are quiet nothing wakes the service on a timer: the wakeups
+come from Hyprland's event socket, which reports every window title change,
+focus move or layout switch; the service reads the event, sees no layout
+change and sleeps again (~45 µs). In a minute of browsing with no terminal
+output: 10 Hyprland events, 0 terminal events, 14 wakeups.
+
 The ~200 ms delays are prompts that appeared while another terminal was
 printing: then the service checks every 200 ms. The 2026-09-30 "quiet" figure
 (~0.006%, 0.7 wakeups/s) was taken while some terminal still printed now and
